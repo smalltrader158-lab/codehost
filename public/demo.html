@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifly Local Test</title>
+    <style>
+        body {
+            background: #0a0a0a;
+            color: white;
+            font-family: -apple-system, system-ui, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 600px;
+            padding: 40px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            background: #a855f7;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .status {
+            margin-top: 2rem;
+            padding: 10px;
+            border-radius: 8px;
+            background: rgba(0, 255, 0, 0.1);
+            color: #4ade80;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Local Test Page</h1>
+        <p>This page simulates your real website. If your Notifly Dashboard is running on <b>localhost:3000</b>, you
+            should see the subscription popup shortly.</p>
+
+        <button class="btn" onclick="window.Notifly.subscribe()">Manually Subscribe Now</button>
+
+        <div id="status" class="status">SDK Loaded Successfully!</div>
+    </div>
+
+    <!-- Notifly SDK Configuration -->
+    <script>
+        window.NotiflyConfig = {
+            apiUrl: window.location.origin
+        };
+        // Backward compatibility
+        window.PushNitroConfig = window.NotiflyConfig;
+    </script>
+
+    <!-- Load Notifly SDK from local dashboard -->
+    <script src="/sdk.js" onload="document.getElementById('status').style.display='block'"></script>
+
+</body>
+
+</html>
